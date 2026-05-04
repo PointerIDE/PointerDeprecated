@@ -1,0 +1,809 @@
+.resize-handle {
+  display: none; /* Disable old handle since we're using inline styles now */
+}
+
+.resize-handle:hover {
+  display: none;
+}
+
+/* Chat resize handle */
+.chat-resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: ew-resize;
+  background-color: transparent;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.chat-resize-handle:hover {
+  background-color: var(--accent-color) !important;
+  width: 6px;
+  left: -1px;
+}
+
+.chat-resize-handle.resizing {
+  background-color: var(--accent-color) !important;
+  width: 6px;
+  left: -1px;
+}
+
+.chat-switcher {
+  position: relative;
+  display: inline-block;
+}
+
+.chat-switcher-dropdown {
+  z-index: 1000;
+}
+
+.chat-button {
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.chat-button:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+.chat-button:last-child {
+  border-bottom: none;
+}
+
+.settings-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.settings-button:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.close-button:hover {
+  color: var(--text-secondary);
+}
+
+.relevant-files-container {
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+
+/* Enhanced link styling for chat messages */
+.message-content a {
+  color: var(--accent-color);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-color);
+  transition: all 0.2s ease;
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: transparent;
+  position: relative;
+}
+
+.message-content a:hover {
+  background: var(--accent-color);
+  color: var(--bg-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* External link indicator */
+.message-content a[href^="http"]::after {
+  content: '↗';
+  margin-left: 4px;
+  font-size: 0.75em;
+  opacity: 0.8;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.message-content a[href^="http"]:hover::after {
+  opacity: 1;
+  transform: translate(1px, -1px);
+  color: var(--bg-primary);
+}
+
+/* Special styling for different link types */
+.message-content a[href*="github.com"]::after {
+  content: '🐙';
+  font-size: 0.9em;
+}
+
+.message-content a[href*="stackoverflow.com"]::after {
+  content: '📚';
+  font-size: 0.9em;
+}
+
+.message-content a[href*="docs"]::after {
+  content: '📖';
+  font-size: 0.9em;
+}
+
+.message-content a[href*="api"]::after {
+  content: '🔌';
+  font-size: 0.9em;
+}
+
+.relevant-files-container:hover {
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.relevant-files-container .file-item {
+  transition: background-color 0.2s ease;
+}
+
+.relevant-files-container .file-item:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Command Block Styles - Enhanced */
+.command-block {
+  background-color: #1e1e1e;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  margin-top: 12px;
+  border: 1px solid #333;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.command-block:hover {
+  border-color: #555;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+
+.command-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: linear-gradient(to bottom, #2a2a2a, #252525);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  user-select: none;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #333;
+}
+
+.command-header:hover {
+  background: linear-gradient(to bottom, #303030, #282828);
+}
+
+.command-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt-symbol {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.command-text {
+  color: #f1f1f1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 500px;
+}
+
+.command-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.execute-button {
+  background-color: #2c5e2e;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.execute-button:hover {
+  background-color: #337035;
+}
+
+.execution-status {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.execution-status.success {
+  color: #42d158;
+  background-color: rgba(66, 209, 88, 0.1);
+}
+
+.execution-status.error {
+  color: #ff5555;
+  background-color: rgba(255, 85, 85, 0.1);
+}
+
+.execution-status.running {
+  color: #88ccff;
+  background-color: rgba(76, 175, 255, 0.1);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+.execution-id, .execution-time, .execution-timestamp {
+  font-size: 11px;
+  color: #999;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.execution-id, .execution-timestamp {
+  margin-bottom: 4px;
+}
+
+.expand-icon {
+  color: #999;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.command-output {
+  padding: 16px;
+  background-color: #1a1a1a;
+  max-height: 400px;
+  overflow: auto;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  line-height: 1.5;
+  border-top: 1px solid #333;
+}
+
+.scrollable-output {
+  scrollbar-width: thin;
+  scrollbar-color: #555 #222;
+}
+
+.scrollable-output::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollable-output::-webkit-scrollbar-track {
+  background: #222;
+  border-radius: 4px;
+}
+
+.scrollable-output::-webkit-scrollbar-thumb {
+  background-color: #555;
+  border-radius: 4px;
+  border: 2px solid #222;
+}
+
+.scrollable-output::-webkit-scrollbar-thumb:hover {
+  background-color: #777;
+}
+
+.executing-indicator {
+  color: #88ccff;
+  margin-bottom: 10px;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.executing-indicator:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #88ccff;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.success-output {
+  color: #ddd;
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 8px;
+  background-color: #191919;
+  border-radius: 4px;
+  border-left: 3px solid #4CAF50;
+}
+
+.error-output {
+  color: #ff8888;
+  white-space: pre-wrap;
+  margin: 0;
+  padding: 8px;
+  background-color: #1f1515;
+  border-radius: 4px;
+  border-left: 3px solid #f44336;
+}
+
+.execution-metadata {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #333;
+  font-size: 11px;
+  color: #888;
+}
+
+.output-container, .error-container {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.output-container button, .error-container button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.output-container:hover button, .error-container:hover button {
+  opacity: 1;
+}
+
+/* Message styling for the barebones Builder */
+.message.user {
+  background-color: var(--accent-color-transparent);
+  align-self: flex-end;
+}
+
+.message.assistant {
+  background-color: var(--bg-secondary);
+  align-self: flex-start;
+}
+
+.message.tool {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.message-content {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.message-content code {
+  background-color: var(--bg-code, rgba(0, 0, 0, 0.2));
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: var(--font-mono, 'Fira Code', 'Consolas', monospace);
+  font-size: 12px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.message-content pre {
+  margin: 0;
+}
+
+.tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.tool-header-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tool-icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-secondary);
+}
+
+.tool-toggle-icon {
+  transition: transform 0.2s ease;
+}
+
+.tool-toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.tool-preview {
+  padding: 4px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.tool-arguments {
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.tool-arguments-label {
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.tool-arguments-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.tool-result-label {
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.tool-result {
+  margin-top: 4px;
+  padding: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  white-space: pre-wrap;
+  overflow-x: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tool-result.collapsed {
+  max-height: 80px;
+  overflow: hidden;
+}
+
+.tool-result.expanded {
+  max-height: none;
+  overflow: auto;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* File Attachment Styles */
+.attached-files-container {
+  max-height: 120px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-hover) var(--bg-secondary);
+}
+
+.attached-files-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.attached-files-container::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.attached-files-container::-webkit-scrollbar-thumb {
+  background-color: var(--bg-hover);
+  border-radius: 3px;
+}
+
+.attached-files-container::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-tertiary);
+}
+
+.attached-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: var(--bg-primary);
+  border-radius: 4px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.attached-file-item:hover {
+  background: var(--bg-hover);
+}
+
+.attached-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.attached-file-icon {
+  margin-right: 4px;
+  color: var(--accent-color);
+}
+
+.remove-file-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.remove-file-button:hover {
+  color: var(--text-error);
+  background: rgba(255, 85, 85, 0.1);
+}
+
+/* File Suggestions Dropdown */
+.file-suggestions-dropdown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 1000;
+  width: 250px;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-hover) var(--bg-primary);
+}
+
+.file-suggestions-dropdown::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.file-suggestions-dropdown::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+.file-suggestions-dropdown::-webkit-scrollbar-thumb {
+  background-color: var(--bg-hover);
+  border-radius: 3px;
+}
+
+.file-suggestions-dropdown::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-tertiary);
+}
+
+.file-suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.2s ease;
+}
+
+.file-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.file-suggestion-item:hover {
+  background: var(--bg-hover);
+}
+
+.file-suggestion-icon {
+  margin-right: 8px;
+  color: var(--accent-color);
+}
+
+/* Add Button Styles */
+.add-file-button {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Tool Result Collapsible Styles */
+.tool-header {
+  /* No hover animations */
+}
+
+.tool-header-content {
+  flex: 1;
+}
+
+.tool-content-collapsible {
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Message Attachments Styles */
+.message-attachments {
+  margin-bottom: 12px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.attachments-header {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 12px;
+  color: var(--text-secondary);
+  gap: 6px;
+}
+
+.attachments-list {
+  max-height: 120px;
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-hover) rgba(0, 0, 0, 0.1);
+}
+
+.attachments-list::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.attachments-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.attachments-list::-webkit-scrollbar-thumb {
+  background-color: var(--bg-hover);
+  border-radius: 3px;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.attachment-item:last-child {
+  margin-bottom: 0;
+}
+
+.attachment-item:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.attachment-name {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment-icon {
+  margin-right: 6px;
+  color: var(--accent-color);
+}
+
+.attachment-expand-button {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 3px;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+.attachment-expand-button:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+} 
